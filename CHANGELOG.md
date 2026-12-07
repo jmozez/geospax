@@ -7,6 +7,8 @@ All notable changes to GeoSpaX. Format: [Keep a Changelog](https://keepachangelo
 
 ### Fixed
 - Desktop app: the Download link in the "GeoSpaX x.y.z is available" banner did nothing, because the desktop window ignores links that open a new tab. It now opens the release page in the default browser, as do the "download it yourself" and "Open the downloads page" links, About and the links in the guides.
+- Help: the picture galleries in the guides (the tool dialogs in the User guide, the cover and logo in About) showed as raw HTML text such as `<table>` and `<img>`. They now show as a grid of picture cards that wraps on narrow windows. Only a short list of safe tags is rebuilt; scripts, styles and outside pictures are never passed through. Pictures that are not shipped inside the app show their description instead.
+- Help: dashes inside sentences in the guides, credits and changelog were replaced with colons, commas or full stops.
 
 ## [3.2.1] - 2026-11-03
 
@@ -134,7 +136,7 @@ All notable changes to GeoSpaX. Format: [Keep a Changelog](https://keepachangelo
 - The Environment plugin screenshot now shows the profile chart beside the map.
 - The web app now loads as separate, long-cached chunks for MapLibre, deck.gl, Arrow, drawing and projections. The main app chunk drops from 1.75 MB to 0.68 MB (504 KB to 221 KB gzipped).
 
-## [3.0.8] — 2026-10-30
+## [3.0.8] - 2026-10-30
 
 ### Added
 - **User guide visuals**: a book cover under the title, a "What running a tool looks like" gallery of
@@ -172,7 +174,7 @@ All notable changes to GeoSpaX. Format: [Keep a Changelog](https://keepachangelo
 - **Web dev server**: `proj4` was declared by `mapextras` but missing from `web/package.json`, so a
   clean `npm install` broke the Vite build.
 
-## [3.0.7] — 2026-10-28
+## [3.0.7] - 2026-10-28
 
 ### Added
 - **Named projects (Home › Project)**: New project asks for a name (checked: not empty, no slashes or other
@@ -257,9 +259,9 @@ All notable changes to GeoSpaX. Format: [Keep a Changelog](https://keepachangelo
 - Engine tests: the phone page has no inline script, and the scene viewer's script hash is allowed by the
   desktop CSP.
 
-## [3.0.6] — 2026-10-27
+## [3.0.6] - 2026-10-27
 
-### Added — the ribbon, tab by tab (reviewed against ArcGIS Pro 3.6, QGIS 4.0 and current tools)
+### Added: the ribbon, tab by tab (reviewed against ArcGIS Pro 3.6, QGIS 4.0 and current tools)
 - **Panels**: a collapse / expand chevron at the end of each panel's tab strip (left, right, bottom).
 - **Home**: Lasso selection; Labels on/off for the selected layer; Coordinates in decimal degrees,
   degrees-minutes-seconds, UTM, MGRS or any EPSG system.
@@ -286,14 +288,14 @@ All notable changes to GeoSpaX. Format: [Keep a Changelog](https://keepachangelo
 - Tests: `scripts/test-ribbon-tools.py` (known answers for zonal statistics, topology, split / merge / cut /
   reshape, downloads; in CI) and `scripts/test-web-ribbon.mjs` (the tools in a browser).
 
-### Security — web demo (geospax.fly.dev) and the apps
+### Security: web demo (geospax.fly.dev) and the apps
 - Rate limits on the public demo, per visitor address: 40 requests a second (bursts up to 600, enough for a
   map full of tiles) and 1 upload or other change a second (bursts up to 30); past that the demo answers
   `429 Too Many Requests` with `Retry-After`. Only with `--public`; a GeoSpaX on your own computer has none.
 - A Content Security Policy on the web edition, the desktop app and GeoSpaX Field: scripts only from the
   app itself, no plugins or framing by other sites. Nothing in the apps is blocked by it (checked in CI).
 
-### GeoSpaX Field — more accurate positions
+### GeoSpaX Field: more accurate positions
 - Positions the phone hands out before the GPS has locked on are no longer used: a cached position from
   before the app started, a coarse network guess (worse than ±100 m), or a jump faster than 250 km/h from
   the last good fix. The status chip says *Waiting for GPS* until a good fix arrives.
@@ -308,9 +310,9 @@ All notable changes to GeoSpaX. Format: [Keep a Changelog](https://keepachangelo
   within a metre, and the app pairs with a GeoSpaX phone link and sends a point that arrives at the same
   coordinates.
 
-## [3.0.5] — 2026-10-26
+## [3.0.5] - 2026-10-26
 
-### Security — public guest demo (audit and attack tests)
+### Security: public guest demo (audit and attack tests)
 - Visitors are kept apart on the server: each layer, raster, run and job belongs to the visitor who made it
   (the `geospax_ws` cookie); everything else is not listed and answers *not found*, including map tiles,
   tables, Arrow exports, deletes, edits and tool inputs or map previews that name it. Before, any visitor
@@ -326,9 +328,9 @@ All notable changes to GeoSpaX. Format: [Keep a Changelog](https://keepachangelo
   needs `crypto.randomUUID` (missing outside HTTPS).
 - rustls-webpki 0.103.16 and webpki-roots 1.0.11 (RUSTSEC-2026-0382, RUSTSEC-2026-0381).
 
-## [3.0.4] — 2026-10-26
+## [3.0.4] - 2026-10-26
 
-### Changed — panels, organised by purpose
+### Changed: panels, organised by purpose
 - Right panel: three tabs with icons, **Layer · Tools · Ask** (was up to six, the last cut off). Layer is
   the selected layer's style (Lazy: its story), or with nothing selected the map: basemap, globe / flat /
   3D, full extent, bookmarks, add data and Finish my map.
@@ -348,34 +350,34 @@ All notable changes to GeoSpaX. Format: [Keep a Changelog](https://keepachangelo
   Every command is still in Ctrl+K.
 - About: **Official website** (geospax.in4metrix.dev) and its downloads; GitHub as Source code.
 
-### Added — public guest demo of the web edition
+### Added: public guest demo of the web edition
 - `geospax-server --public` (or `GEOSPAX_PUBLIC=1`, now set in `fly.toml`): no sign-in; every visitor has a
   workspace of their own and starts clean (dark, Lazy, globe); R/Python code, plugin and package installs,
   server folders, devices, saved recipes, settings and the AI assistant are refused; guest files are
   deleted after 7 days. The header says "Guest demo" with a link to the full app.
 
-## [3.0.3] — 2026-10-26
+## [3.0.3] - 2026-10-26
 
-### Changed — fewer builds
+### Changed: fewer builds
 - Releases carry the Windows installer and ZIP, the Linux AppImage, the Flathub Flatpak and the
   Android APK. The .deb and .rpm packages are no longer built: the AppImage and Flatpak run on every
   distribution.
 
-### Added — phone app update notice
+### Added: phone app update notice
 - GeoSpaX Field checks once a day for a newer APK and offers to download it (it installs over the
   old one; records stay on the phone). Its version now follows GeoSpaX: 3.0.3.
 
-### Changed — Toolbox icons
+### Changed: Toolbox icons
 - Every one of the 1,223 Toolbox tools and every toolbox has an icon, as in ArcGIS Pro and QGIS: each
   toolset has its own (filters, segmentation, radar, depressions, streams, generalisation, visibility …)
   and well-known tools have theirs (Buffer, Clip, Slope, Kriging, Viewshed …); 32 new glyphs.
 - A tool shared by several domain plugins (Slope zones is in five) is listed once, with its domains.
 
-### Changed — R package install gauge
+### Changed: R package install gauge
 - R setup shows a coloured, moving progress bar with the size downloaded (of the expected total),
   the speed, packages done (with their dependencies) and the time left; green when done, red on failure.
 
-### Changed — charts in ggplot2 style, customisable and downloadable
+### Changed: charts in ggplot2 style, customisable and downloadable
 - Every chart (report charts, the Attributes chart, raster histograms, R steps) follows ggplot2: one
   look chosen in **Settings › Charts**: theme (theme_grey by default, bw, minimal, classic, light,
   dark), palette (ggplot2 hue, matching R exactly; viridis, Okabe–Ito, Set2, Dark2) and text size.
@@ -387,7 +389,7 @@ All notable changes to GeoSpaX. Format: [Keep a Changelog](https://keepachangelo
   SVG by default. The R templates and the R kriging recipe follow the tidyverse style guide (|>,
   dplyr / purrr verbs, snake_case, .data pronoun); a new **ggplot2 chart** template.
 
-### Added — package updates and suggestions (R and Python)
+### Added: package updates and suggestions (R and Python)
 - R setup: **Check for updates** lists newer versions of the packages in GeoSpaX's R library and
   updates the ones you tick, with the same gauge. The package box suggests CRAN names as you type.
 - Python (Explorer › each environment › Check for updates, install packages…): newer versions from
@@ -395,7 +397,7 @@ All notable changes to GeoSpaX. Format: [Keep a Changelog](https://keepachangelo
   is ticked by default; the GDAL bindings are flagged (they must match the GDAL library). A Python
   that the system (Fedora, Debian) or conda manages is not changed: the dialog shows the command.
 
-### Added — 3D relief with rayshader
+### Added: 3D relief with rayshader
 - **Satellite imagery drape**: Esri World Imagery is warped by GDAL onto the DEM's own grid, so each
   picture pixel sits on its elevation cell (choose `overlay: colours` for colours by height instead).
 - **Map furniture on the 3D picture**: title bar, north arrow in the scene, block size and vertical
@@ -405,16 +407,16 @@ All notable changes to GeoSpaX. Format: [Keep a Changelog](https://keepachangelo
   off-screen as a path-traced 3D block and a flat relief map, both in the report. Needs R with
   rayshader (R setup › 3D relief, now with rayrender).
 
-### Changed — screenshots
+### Changed: screenshots
 - New high-resolution screenshots (3200 × 1920): Lae with every building, road and place labelled
   over satellite imagery in Pro and Lazy mode, the start-up globe, and Mount Wilhelm's DEM flat and
   in 3D, on the home page, in the README and in the Flathub listing.
 
-### Fixed — phone app logo
+### Fixed: phone app logo
 - The GeoSpaX Field APK shows the GeoSpaX logo (the desktop app's) on the home screen, padded for
   Android's round and rounded-square icon shapes, instead of the Tauri logo, and in its top bar.
 
-### Fixed — climate data
+### Fixed: climate data
 - **Climate** (Data › Online data) now picks the detail for the area: CHELSA 2.1 at ~1 km for areas up
   to 4° a side, else the finest WorldClim grid giving at least 40 cells across (it used a ~18 km grid,
   a handful of cells for a valley). CHELSA values are now in °C and mm, not the stored integers.
@@ -437,7 +439,7 @@ All notable changes to GeoSpaX. Format: [Keep a Changelog](https://keepachangelo
   button at all times.
 - **Fedora 43 package** (`.fc43`) next to Fedora 44's, each built and install-tested on its own release.
 
-## [3.0.2] — 2026-10-25
+## [3.0.2] - 2026-10-25
 
 ### Fixed
 - **Desktop: "Failed to fetch"** when getting online data, saving a recipe, running a plugin tool or editing:
@@ -545,7 +547,7 @@ All notable changes to GeoSpaX. Format: [Keep a Changelog](https://keepachangelo
   distinct places GeoSpaX says so in plain words.
 - **Lazy mode's Activity list shows why a run failed**, not just "Failed".
 
-## [3.0.1] — 2026-10-23
+## [3.0.1] - 2026-10-23
 
 ### Changed
 - GeoSpaX is licensed under the **MIT licence** only (previously MIT or Apache-2.0, at your choice).
@@ -577,12 +579,12 @@ All notable changes to GeoSpaX. Format: [Keep a Changelog](https://keepachangelo
 - **R setup** shows a live install log, marks each package installed (✓) or missing (○) and reports why an
   install failed (no internet, unreachable repository) instead of failing silently.
 
-## [3.0.0] — 2026-10-22
+## [3.0.0] - 2026-10-22
 
 GeoSpaX 3.0. Installers
 for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attached to the GitHub release.
 
-### Added — Equal Earth for exported maps
+### Added: Equal Earth for exported maps
 - `export.map` `projection: auto | mercator | equal-earth` and a **Projection** choice in Finish my map.
   Automatic puts world and continental maps (wider than 90° or taller than 60°) in Equal Earth (Šavrič,
   Patterson & Jenny 2018), keeping areas true. Rasters are warped into the same projection and cut at the
@@ -590,7 +592,7 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
   footer and methods name the projection. World maps in Equal Earth leave out the scale bar, as there is
   no single scale. The formulas agree with PROJ to the millimetre (a unit test checks this).
 
-### Added — symbology like ArcGIS Pro and QGIS, labels, raster styling, About
+### Added: symbology like ArcGIS Pro and QGIS, labels, raster styling, About
 - **Point symbols**: circle, square, triangle, diamond, star, cross, X, pentagon, hexagon, pin; size (fixed
   or proportional to a field), fill, outline colour and width, opacity, rotation. Drawn on the map (SDF
   icons) and in exported maps and legends.
@@ -613,7 +615,7 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
 - The app opens on the **globe** and flies to your data (the projection switch on View still offers
   Mercator, and remembers it).
 
-### Added — plan-B data: GEBCO, forest change, ecoregions, WoRMS
+### Added: plan-B data: GEBCO, forest change, ecoregions, WoRMS
 - **Data › Online data › Ocean depth**: the GEBCO 2026 Grid (15″) for the area, cut cell for cell from a
   cloud-optimised copy, drawn with a new sea-level style (ocean ramp below 0 m, terrain above, the legend
   marking sea level at its middle); optionally GEBCO's Type Identifier as classes with GEBCO's labels and
@@ -630,7 +632,7 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
 - `test-plan-b.py` (31 checks, offline mirrors with known answers, in CI); the online-data UI test covers the
   new forms.
 
-### Changed — the twelve domain plugins are default plugins
+### Changed: the twelve domain plugins are default plugins
 - The GSX tools reach the app as twelve domain plugins (Conservation, Agriculture,
   Biodiversity, Environment, Forestry, Marine, Climate, Disaster, Geoscience, Hydrology, Land use and
   land cover, Soil), shipped and listed as **default plugins**, each with its tools, on the Plugins
@@ -651,7 +653,7 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
   a 1,000,000-cell change is in `test-domain-plugins.py`).
 - The R console no longer opens after you have closed it while it was still loading.
 
-### Added — satellite embeddings (AlphaEarth Foundations)
+### Added: satellite embeddings (AlphaEarth Foundations)
 - **Imagery › Embeddings**: Google DeepMind's AlphaEarth annual satellite embeddings (64 numbers per 10 m
   pixel, 2017–2025, CC-BY 4.0) read for the map view or a layer's area from the public copy, and what
   they are for: **similar places** (cosine similarity to sample points), **landscape groups** (k-means),
@@ -663,7 +665,7 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
   the Copernicus DEM (0.61 if the bottom-up files were read unflipped); `test-embeddings.py` checks every
   step against known landscapes offline.
 
-### Added — your own ONNX model (object detection and segmentation)
+### Added: your own ONNX model (object detection and segmentation)
 - **Imagery › Detect objects** runs an ONNX model you add (**Imagery › Models…**, with its classes, licence and
   source) over an image in tiles, on this computer: YOLOv5/v8/v11-style detection → a polygon layer (class,
   score, area), segmentation → a class raster with areas. Pure-Rust inference (tract): no Python or runtime
@@ -674,7 +676,7 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
   where the model put it to 1 cm in both YOLO layouts, the licence reaches the methods.
 - Runs that make only rasters now frame their result on the map, like runs that make layers.
 
-### Fixed — results join Contents
+### Fixed: results join Contents
 - Analysis results now always appear in **Contents**, switched on and on top, like ArcGIS Pro and QGIS:
   vector layers and, newly, **rasters** (classifications, hot-spot surfaces, similarity, DEMs, indices),
   which used to show only in the Rasters pane. Rasters have rows in Contents (switch, opacity, legend,
@@ -685,11 +687,11 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
 - `scripts/test-results-in-contents.mjs` checks the ribbon, an outside recipe making a raster and a
   Toolbox tool, the two panes' switches, the map order and a reload.
 
-### Fixed — recipes
+### Fixed: recipes
 - `geospax-server check` reported "network: none" for every recipe; it now names the steps that
   download (`dem.fetch`, `data.fetch`, `rs.*`, `embeddings.fetch`).
 
-### Added — AI: Ask and an MCP server
+### Added: AI: Ask and an MCP server
 - **Ask** pane (*Analysis › Ask*, right-click a layer › *Ask about this layer…*): questions about the
   data in plain words, answered through GeoSpaX's own tools (`list_layers`, `describe_field`,
   `query_features`, `select_features`, `zoom_to_layer`, recipes). Figures come only from tool results,
@@ -702,7 +704,7 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
 - **`geospax-server mcp`**: the same tools for MCP clients (Claude Desktop, Claude Code, editors) over
   stdio. See docs/AI.md.
 
-### Added — Catalog and Project panes
+### Added: Catalog and Project panes
 - **Catalog** is now a file browser (ArcGIS Pro's Catalog, QGIS's Browser): the data folders and the
   edit copies, every map file in them with its kind and a ✓ when it is on the map; double-click, **+**
   or right-click adds a file. Only the data folders can be listed (`GET /api/browse`,
@@ -712,10 +714,10 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
   **bookmarks** (also *View › Bookmarks* and *Bookmark view*). The developer controls moved under
   *Diagnostics* (*Help › Engine diagnostics*).
 
-### Fixed — project
+### Fixed: project
 - A custom XYZ basemap was forgotten when the app restarted (the saved project dropped it).
 
-### Added — editing, selection and the attribute table
+### Added: editing, selection and the attribute table
 - **Edit tab** (ArcGIS Pro's layout): create points, lines and polygons with snapping to visible
   features and an attribute form for each new feature; select (click, rectangle), edit vertices
   (drag, insert at midpoints, delete), move, delete; undo and redo of whole edits; new empty layers;
@@ -757,7 +759,7 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
   into the program and open in a dialog (also on phones and in the desktop window); About shows the
   version, edition, author, licence and links.
 
-### Added — domain kits
+### Added: domain kits
 - **Nine domain kits** (Analysis › Recipes, by domain; Toolbox › Ready-made analyses; Lazy › Find
   patterns): species distribution model (GBIF + WorldClim), survey diversity and clustering, range
   shift under CMIP6 future climate, protection gaps, forest fragmentation and connectivity, land
@@ -767,12 +769,12 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
 - Species distribution model: **projection onto future climate** (range lost, stable, gained, net
   change); `data.fetch` returns `raster_ids`; recipes take a `kit:` and raster inputs get a picker.
 
-### Fixed — maps
+### Fixed: maps
 - A classed point layer with more than 30,000 points (e.g. settlements by kind) was drawn as a density
   grid on exported maps, so its classes and any class renamed in the legend editor disappeared; it now
   keeps its classes (an even sample of points is drawn, the legend says so).
 
-### Added — rasters and species distribution models 
+### Added: rasters and species distribution models 
 - **Spectral index and extent** (NDVI, NDWI, NDBI, NBR, any band pair) with an automatic Otsu
   threshold; **raster change** between two dates with loss and gain thresholds; **slope zones**.
 - **Species distribution model**: BIOCLIM, Mahalanobis or presence-background logistic from
@@ -813,7 +815,7 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
 - Command palette: a fast first search could be overwritten by the full list loading behind it.
 - Light theme: ribbon galleries, their menus and a few badges, tags and highlights kept dark colours.
 
-### Added — R
+### Added: R
 - **R tab** ([docs/R.md](docs/R.md)): an **R console** that runs R on a layer (sf) and a raster
   (terra), with editable templates for tmap and ggplot2 maps, rayshader relief, terra terrain,
   biomod2 ensemble SDMs, MaxEnt (maxnet), tidymodels, dbplyr and Google Earth Engine (rgee).
@@ -824,7 +826,7 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
   when it is missing, and installs package kits as ready-built binaries into GeoSpaX's own library,
   with progress. `GET /api/r`, `POST /api/r/install`.
 
-### Added — ribbon and online data
+### Added: ribbon and online data
 - **Ribbon reorganized**, ArcGIS Pro style: Home · Data · Map · Analysis · Imagery · Modelling · R · Automate ·
   View · Help · Plugins. Every group is the same height (large buttons, then small ones three to a
   column); labels wrap instead of being cut. Plugin tools go on the tab their manifest names (`tab:`),
@@ -833,7 +835,7 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
   2.1, SoilGrids 2.0, GBIF / OBIS / iNaturalist occurrences, GADM boundaries and the Copernicus DEM for
   the area on the map, no API keys, each with its citation. New recipe step **`data.fetch`**.
 
-### Added — GSX tools , phase A
+### Added: GSX tools , phase A
 - **`plugins/gsx`**: 13 tools in the Toolbox: polygon overlay, weighted suitability (WLC), distance
   decay, unprotected priority sites, protection gap, minimum-cost representation (SCP), weighted
   hotspot grid, fragmentation metrics, patch connectivity, two-date change, DBSCAN, Clark–Evans and
@@ -843,14 +845,14 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
 - The **GeoSpaX logo**: title bar, favicon, desktop icons and README.
 
 
-### Added — preview and legend editor
+### Added: preview and legend editor
 - **Live preview in Finish my map**: the first page, redrawn as options change (`POST /api/preview/map`,
   no run recorded).
 - **Legend editor** lists each layer's classes to rename, hides or retitles layers, and reorders them by
   drag or ▲▼ (`legend_order`).
 - **Multi-panel pages** take the inside legend (per panel or once) and the overview inset.
 
-### Added — map styling
+### Added: map styling
 - **Style in Finish my map** (Lazy and Pro): looks (GeoSpaX, Journal, Poster, Classic, Slide), page shape
   (1:1 … 16:9, portrait, paper), **resolution 150–1200 dpi** written into the PNG, legend beside / inside
   the map / none with an **editable legend** (titles, hidden layers, renamed classes), scale bars (pill,
@@ -859,7 +861,7 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
 - **Furniture goes where the data isn't**: legend, inset, north arrow and scale bar take the emptiest
   corners of the map unless pinned.
 
-### Added — the lazy path, stage 5
+### Added: the lazy path, stage 5
 - **Multi-panel pages, after R.** Finish my map's new **Layout** (Lazy and Pro): *side by side* (each
   layer its own panel, or a single tagged panel), *split by a field* (ggplot2 `facet_wrap`), *panels*
   (several areas on one page, patchwork) and *map series*. Panels are tagged (a), (b)…, have their own
@@ -871,19 +873,19 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
 - Recipe step **`export.series`**: binds every map the run laid out into one PDF. `export.map` takes
   `frames: [{extent, label}]` to outline sheets on an index map.
 
-### Added — the lazy path, stage 4
+### Added: the lazy path, stage 4
 - **Map series (atlas) from Finish my map**: a grid of pages over the area, or one page per feature of a
   polygon/line layer (up to 40) titled from a field; each page is its own PNG/PDF with "page n of N".
 - **Keyboard navigation in the Pro layer tree** (WAI-ARIA tree): ↑/↓, Home/End, →/←, Space, Enter,
   Alt+↑/↓ to reorder, F2 to rename a group; one tab stop, focus kept across redraws.
 - `scripts/test-web-series.mjs`: tree keys and a two-page series, end to end.
 
-### Added — the lazy path, stage 3
+### Added: the lazy path, stage 3
 - **Light theme, now the default**, plus Dark and System (follows the OS). Switch with the ☀/☾/◐ button in the
   title bar or View → Theme; the choice is remembered, `?theme=light|dark|system` overrides it. The map's
   background, land and borders follow the theme.
 
-### Added — the lazy path, stage 1
+### Added: the lazy path, stage 1
 - **Layers style themselves.** A layer seen for the first time gets AutoMap's style instead of a grey
   single symbol (e.g. PM2.5 readings in WHO guideline classes, a `kind` field as unique colours). The
   Symbology pane shows AutoMap's reason; editing the symbology takes over, and **✨ Style automatically**
@@ -896,7 +898,7 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
   World (offline), OpenStreetMap (online) or none; the choice is saved in the project.
 - **The map opens on your data** when there is no saved view, instead of a fixed place.
 
-### Added — Lazy and Pro ribbons
+### Added: Lazy and Pro ribbons
 - **One Lazy | Pro switch in the title bar** drives the ribbon and the layer list together.
 - **Lazy: a task bar instead of a ribbon.** One row: a "What do you want to do?" box (the command
   palette), four tasks in plain words (Add data, Make it look good, Find patterns, Finish the map) and
@@ -905,7 +907,7 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
 - **Pro: a contextual Layer tab** (as ArcGIS Pro shows for a selected layer) with zoom, attribute table,
   symbology, AutoMap and the same next steps. Clicking a layer card selects it.
 
-### Added — the lazy path, stage 2: start screen, drop anywhere, Finish my map
+### Added: the lazy path, stage 2: start screen, drop anywhere, Finish my map
 - **Start screen** ("Make a map"): a drop zone, the other ways in (a device, a phone, an analysis) and
   your finished maps as thumbnails. It opens by itself in Lazy mode when there is no data of your own;
   **Add data** (task bar) and **Home → Start** bring it back; Escape or *Go to the map* closes it.
@@ -926,7 +928,7 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
 - The Docker build compiled `web/public/phone.html` into the engine without copying `web/` into the
   server stage; it now copies `web/public` (also needed for the compiled-in basemap).
 
-### Added — Pro layer tree, Toolbox, GeoLibre tools
+### Added: Pro layer tree, Toolbox, GeoLibre tools
 - **The Pro Contents pane is a tree**, as in ArcGIS Pro: Map ▸ group layers ▸ layers ▸ legend, then the
   basemap. **＋ Group**, rename (✎ or double-click), ungroup (⊟, keeps the layers), a group switch that
   hides its layers without touching their own switches, twisties that fold a layer's legend (remembered),
@@ -962,7 +964,7 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
   containers, the MQTT/TLS brokers in the Linux and Wine tests could not read their certificates as
   the `mosquitto` user, `r-cran-gstat` taken from CRAN.
 
-### Added — Lazy panes: the Inspector and Activity
+### Added: Lazy panes: the Inspector and Activity
 - **Inspector** (right pane in Lazy mode): the selected layer as a story: sentence, classes with count
   bars, AutoMap's reason, **Colour it by** chips (graduated for numbers, WHO classes for PM2.5/PM10, unique
   values for text), opacity, next steps, and where the data came from.
@@ -974,7 +976,7 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
 - A finished recipe no longer overwrites the style of an input layer that was already styled (by hand or
   by AutoMap); run styles now dress the layers the run created and layers nobody styled.
 
-### Added — Lazy and Pro layer lists
+### Added: Lazy and Pro layer lists
 - **Contents has two modes**, switched at the top of the pane and remembered per browser (Lazy by default;
   `?mode=lazy|pro`). **Lazy: layer cards** with a friendly name, a one-sentence summary written from the
   layer's own classes ("88% of 1,500 readings are above 15"), a legend bar sized by class counts, status in
@@ -1007,28 +1009,28 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
 ### Changed
 - README and user guide brought up to 1.8.2; links to research notes outside this repository removed.
 
-## [1.8.2] — 2026-10-16
+## [1.8.2] - 2026-10-16
 
 ### Added
 - **Auto-hide the ribbon** (pin button in the tab strip, or **Ctrl+F1**, or *Auto-hide the ribbon* in
-  the palette). The whole ribbon body collapses to its tab strip and the space goes to the map —
+  the palette). The whole ribbon body collapses to its tab strip and the space goes to the map,
   **542px → 623px** in a 1600×950 window. Click a tab to use it; it puts itself away after you run
   something, click the map, press `Escape` or click the same tab again. The choice is remembered.
 - **Uninstall a plugin**: a two-step **Uninstall** button on each plugin card, `DELETE
   /api/plugins/{id}` and `geospax-server plugins uninstall ID`. Only plugins installed into the
-  state directory can be removed — one that lives in a folder you pointed at with `--plugins` is
+  state directory can be removed; one that lives in a folder you pointed at with `--plugins` is
   refused with a message telling you why, so a plugin can never delete your working copy.
 
 ### Fixed
 - A plugin tool that declares no parameters crashed instead of opening its dialog (the engine
   skipped empty `params` arrays when serialising a tool).
 
-## [1.8.1] — 2026-10-16
+## [1.8.1] - 2026-10-16
 
 ### Fixed
 - **The recipe gallery ate the whole ribbon.** Ten recipe cards side by side made the Analyze tab
-  scroll sideways and pushed the real buttons off screen. Recipes are now **one dropdown button** —
-  the same way ArcGIS Pro collapses a gallery — that opens a list of every recipe with its icon,
+  scroll sideways and pushed the real buttons off screen. Recipes are now **one dropdown button**
+  (the same way ArcGIS Pro collapses a gallery) that opens a list of every recipe with its icon,
   title and one-line description; picking a row runs it. `Escape`, a click outside, or a second click
   on the button closes the list.
 - Plugin groups with more than three tools collapse the same way, so a plugin never costs a row.
@@ -1045,11 +1047,11 @@ for Linux (Debian 13 .deb) and Windows 10/11 (setup and portable ZIP) are attach
   (and the choice is remembered per browser), plus two palette commands: *Ribbon galleries: expand
   recipes instead of a list* / *…collapse to a list*.
 
-## [1.8.0] — 2026-10-16
+## [1.8.0] - 2026-10-16
 
-**Plugins — one tool model, five ecosystems.** GeoSpaX had no plugin story at all. It now reads the
+**Plugins: one tool model, five ecosystems.** GeoSpaX had no plugin story at all. It now reads the
 manifest formats people already write for, so a tool shows up in the ribbon whether it was authored
-for GeoSpaX, **RustGIS**, **GeoLibre**, **QGIS** or **ArcGIS Pro** — and where something cannot run
+for GeoSpaX, **RustGIS**, **GeoLibre**, **QGIS** or **ArcGIS Pro**, and where something cannot run
 here, the Plugins pane says what is missing instead of hiding it ([docs/PLUGINS.md](docs/PLUGINS.md)).
 
 | Ecosystem | Read | Runs |
@@ -1087,12 +1089,12 @@ here, the Plugins pane says what is missing instead of hiding it ([docs/PLUGINS.
 - Plugin tools could deadlock: the engine wrote the request but never closed the tool's stdin, so a
   tool waiting for EOF never returned. The pipe is now closed after the write.
 
-## [1.7.0] — 2026-10-16
+## [1.7.0] - 2026-10-16
 
 **A desktop-GIS workbench, not a sidebar.** GeoSpaX now opens the way a professional GIS looks: a **ribbon** across the
 top, **dockable panes** (Contents/Catalog on the left, Symbology/**Attributes**/Rasters/Devices on the right,
 Automate/History/Log along the bottom), a **map that owns the middle** and a **status bar** with coordinates, scale and
-the active layer. The shell is new, the engine is not — every ribbon button calls the same APIs the old sidebar did.
+the active layer. The shell is new, the engine is not: every ribbon button calls the same APIs the old sidebar did.
 
 The desktop-GIS structure was modelled on two permissively-licensed open-source projects, as
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) records in full: **RustGIS** (Apache-2.0) for the "everything is a
@@ -1100,13 +1102,13 @@ command" registry and the ribbon/pane vocabulary, and **GeoLibre** (MIT) for the
 table as a peer of the map. No source files were copied; both patterns are re-implemented in TypeScript.
 
 ### Added
-- **Ribbon** with seven tabs — Home, Data, Style, Analyze, View, Automate, Help — and 40 commands, each with an icon,
+- **Ribbon** with seven tabs (Home, Data, Style, Analyze, View, Automate, Help) and 40 commands, each with an icon,
   a tooltip, a keyboard shortcut and a place in the palette (`web/src/commands.ts`).
 - **Command registry**: one `Command` record per action (`id`, `tab`, `group`, `title`, `icon`, `keys`, `run(host)`), so
   the ribbon, the keyboard, the palette and the catalog all call the same function.
 - **Command palette** (`Ctrl+K`): 40 commands + every recipe + every layer, fuzzy-filtered, arrow keys and Enter.
 - **Attribute table** (`Attributes` tab, `web/src/attributes.ts`): paged rows (250 at a time) with a bbox per row, so
-  clicking a row zooms to that feature and `Ctrl+click` builds a selection — it opens a 1,000,000-feature layer in the
+  clicking a row zooms to that feature and `Ctrl+click` builds a selection; it opens a 1,000,000-feature layer in the
   same time as a map tile. Sub-views: **Fields** (names and types) and **Chart** (histogram / top values).
 - **New engine endpoint `GET /api/layers/{id}/rows`** (`?offset=`, `?limit=` ≤ 2000): a window of features with their
   attributes and a bounding box each, read through the pooled GDAL handles (`crates/engine/src/lib.rs`,
@@ -1117,7 +1119,7 @@ table as a peer of the map. No source files were copied; both patterns are re-im
 - **Log pane**: what the engine and the UI are doing, newest first.
 - **Status bar**: cursor coordinates, scale ratio and zoom, active layer with feature count, edition and transport,
   and a message area that reports what the last command did.
-- **Docks are resizable** (drag a splitter, double-click to reset), **collapsible** (double-click a tab — a collapsed
+- **Docks are resizable** (drag a splitter, double-click to reset), **collapsible** (double-click a tab: a collapsed
   pane keeps a 30 px strip of vertical tabs) and **remembered** across reloads in `localStorage`.
 - **Identify**: click a feature on the map and its attributes appear in a popup.
 - `THIRD_PARTY_NOTICES.md`: dependencies, plus exactly what was borrowed from RustGIS and GeoLibre and what was not.
@@ -1125,7 +1127,7 @@ table as a peer of the map. No source files were copied; both patterns are re-im
 ### Changed
 - The old single left sidebar (`#sidebar`) is gone; every pane it held now lives in a dock (Contents, Project with
   transport/go-to/measure, Devices, Rasters, Automate).
-- Symbology is no longer a floating card over the map — it is the right dock's `Symbology` tab, so it can stay open
+- Symbology is no longer a floating card over the map; it is the right dock's `Symbology` tab, so it can stay open
   while you work.
 - AutoMap styling moved into one `autostyleLayer()` helper used by the ribbon, the catalog and device imports.
 
@@ -1133,7 +1135,7 @@ table as a peer of the map. No source files were copied; both patterns are re-im
 - Pooled GDAL layer handles could keep the spatial filter set by the last tile read, so a scanned layer saw only one
   tile's worth of features. `rows()` now clears the filter before reading (no effect on tiles, which set it per read).
 
-## [1.6.0] — 2026-10-16
+## [1.6.0] - 2026-10-16
 
 **Spatial statistics on autopilot.** Two analyses that used to mean opening R, Python or ArcGIS's Spatial Statistics
 toolbox are now native steps with every setting chosen from the data. **Hot spot analysis** (Getis-Ord Gi*) counts
@@ -1196,7 +1198,7 @@ gstat on every release.
 - A stationary random field (400 samples, Gaussian covariance): the Gaussian model is picked and the practical range is
   2.49 km (true 2.2 km); local kriging with 32 neighbours equals gstat's `krige(nmax = 32)`.
 
-## [1.5.0] — 2026-10-16
+## [1.5.0] - 2026-10-16
 
 **3D scenes, made automatically.** Every LiDAR and terrain recipe now also builds a 3D scene: the terrain as a block
 diagram draped with its map colours and relief shading (or imagery), buildings extruded to their measured heights,
@@ -1261,7 +1263,7 @@ and camera are chosen from the data, and the reasons are logged.
   install test 15/15; Windows installer under Wine 20/20, with the 3D scene made by the Windows build. Sizes: server
   20.9 MB, `.deb` 12.5 MB, installer 41.4 MB, ZIP 59.0 MB.
 
-## [1.4.0] — 2026-10-16
+## [1.4.0] - 2026-10-16
 
 **LiDAR point clouds → terrain.** Drop LAS or LAZ files into the Inbox, plug in the drive that holds them, or run
 `geospax run lidar-to-terrain --input source=…`, and GeoSpaX grids them into a bare-earth terrain model, a surface
@@ -1322,7 +1324,7 @@ classes or, when there are none, from the SMRF filter.
   41.2 MB and portable ZIP 58.7 MB (Wine test 19/19, now including `lidar-to-terrain` and LAZ decoding in the Windows
   build). `test-all.sh` 12/12, 72 engine unit tests.
 
-## [1.3.0] — 2026-10-15
+## [1.3.0] - 2026-10-15
 
 **Sensors anywhere.** Live sensors no longer need a broker on your own network. GeoSpaX connects to MQTT brokers
 over TLS, understands LoRaWAN uplinks from The Things Stack and ChirpStack as they arrive, and polls OGC
@@ -1397,7 +1399,7 @@ live sensors on the map, and sensor triggers such as `air-quality-alert` fire on
 - `webpki-roots` 1.0.9 (Mozilla's root certificates as data, CDLA-Permissive-2.0). Its license text ships in both
   packages (`packaging/third-party/`). rustls and ring were already in for the phone link.
 
-## [1.2.0] — 2026-10-15
+## [1.2.0] - 2026-10-15
 
 **Send from phone.** GeoSpaX shows a QR code; a phone on the same Wi-Fi scans it and sends photos, tracks and
 sensor logs, takes geotagged photos or shares its live location. No cable, no app, any phone, any OS: the
@@ -1453,7 +1455,7 @@ that lost their location on the way are placed on a GPS track by their capture t
   Android Chrome behave the same way for HTTPS pages and file uploads, but camera capture and how much EXIF
   survives vary between phones.
 
-## [1.1.0] — 2026-10-15
+## [1.1.0] - 2026-10-15
 
 The **Windows edition**: an installer and a portable ZIP with the desktop app *and* the web edition, GDAL
 bundled. Both are cross-built on Linux and tested under Wine. Linux users only get the new version number.
@@ -1465,7 +1467,7 @@ bundled. Both are cross-built on Linux and tested under Wine. Linux users only g
 | Desktop + web, **Windows 10/11 x64** | `GeoSpaX_1.1.0_x64-setup.exe` (≈39 MB, per-user, no admin rights) or `GeoSpaX-1.1.0-windows-x64.zip` (≈56 MB, unzip and run) | ✅ Installed, run and uninstalled under Wine 10: 15 checks, [RESULTS §15](bench/RESULTS.md#15-windows-edition). ⚠️ **The desktop window itself is untested.** It needs Microsoft Edge WebView2, which Wine can't run. The new CI job starts it on a real Windows runner, but that job hasn't run yet because the repository isn't published |
 | Desktop + web, Linux | `geospax_1.1.0_amd64.deb` | ✅ As in 1.0.0; `test-all.sh` 9/9 and the install test pass after the Windows changes |
 | Web, container | `Dockerfile` + compose | ⚠️ As in 1.0.0 (not built here; CI builds it on tags) |
-| macOS | — | ❌ Can't be cross-built from Linux (needs Apple's SDK and code signing). Needs a Mac or a macOS CI runner |
+| macOS | None | ❌ Can't be cross-built from Linux (needs Apple's SDK and code signing). Needs a Mac or a macOS CI runner |
 
 ### Added
 - **Windows installer** (`scripts/package-windows.sh`, built with Tauri's NSIS bundler). It installs to
@@ -1519,7 +1521,7 @@ bundled. Both are cross-built on Linux and tested under Wine. Linux users only g
 - **Not code-signed yet.** Windows SmartScreen will say "Windows protected your PC": choose *More info → Run
   anyway*. Signing needs a code-signing certificate; the Tauri bundler can then sign at build time.
 
-## [1.0.0] — 2026-10-15
+## [1.0.0] - 2026-10-15
 
 The first packaged release: the **Linux desktop app** (`.deb`) and the **web edition** (server + browser UI,
 also as a container image). It packages what the milestones below built and fixes the rough edges found on
@@ -1532,7 +1534,7 @@ the way. Nothing is removed.
 | Desktop, Linux | `geospax_1.0.0_amd64.deb` (Debian 13, GDAL 3.10) | ✅ Built, installed and started in a clean test (see [RESULTS §14](bench/RESULTS.md#14-v10-packaging)) |
 | Web, any OS with a browser | `geospax-server` from the same `.deb`, or from source | ✅ Tested by the web test suites |
 | Web, container | `Dockerfile` + `docker-compose.yml` (with an MQTT broker) | ⚠️ Written and linted (hadolint clean); not built yet because the build sandbox has no container engine. CI builds it on every version tag |
-| Desktop, Windows / macOS | — | ❌ Not packaged yet: GDAL has to be bundled into the installer. Use the web edition meanwhile |
+| Desktop, Windows / macOS | None | ❌ Not packaged yet: GDAL has to be bundled into the installer. Use the web edition meanwhile |
 
 ### Added
 - **Linux installer** (`scripts/package-linux.sh`): one `.deb` containing the desktop app (`geospax`), the web

@@ -1020,6 +1020,14 @@ body[data-mode='lazy']:not(:has(#inspector .ins-empty)) #map-props, body[data-mo
 .doc table { border-collapse: collapse; font-size: 13px; }
 .doc th, .doc td { border: 1px solid var(--line); padding: 5px 9px; text-align: left; vertical-align: top; }
 .doc th { background: var(--hover); }
+.doc img { max-width: 100%; height: auto; border-radius: 4px; }
+.doc .doc-center { text-align: center; }
+.doc .doc-alt { font-style: italic; color: var(--muted); }
+/* raw HTML picture tables in the guides, shown as a grid of cards that wraps on narrow windows */
+.doc .doc-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin: 14px 0; }
+.doc .doc-card { margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--hover); font-size: 13px; line-height: 1.45; }
+.doc .doc-card img { display: block; width: 100%; margin: 0 0 8px; border: 1px solid var(--line); }
+.doc .doc-card .doc-alt { display: block; margin-bottom: 4px; }
 .about { max-width: 620px; margin: 0 auto; padding-top: 18px; text-align: center; line-height: 1.55; }
 .about-logo { width: 72px; height: 72px; object-fit: contain; }
 .about h2 { margin: 8px 0 6px; }

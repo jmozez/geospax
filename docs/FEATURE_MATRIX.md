@@ -10,7 +10,7 @@ GeoSpaX borrows proven features from commercial and open-source GIS, remote-sens
 **How each feature is built:** `N` native Rust engine · `G` GDAL/PDAL/PROJ in-process · `P` provider process · `R` R step · `Py` Python step · `W` WASM in the web edition · `AI` optional LLM.
 **Phase** (see TECH_STACK §8): P1 Viewer · P2 Autopilot · P3 Field & sensors · P4 Remote-sensing & geostats autopilot · P5 Cartographer & publisher · P6 Platform. ✅ built · 🚧 started.
 
-**Plugins (1.8):** one tool model that reads the manifests of five ecosystems — GeoSpaX `plugin.yaml`,
+**Plugins (1.8):** one tool model that reads the manifests of five ecosystems: GeoSpaX `plugin.yaml`,
 RustGIS `.rgplugin` (Apache-2.0), GeoLibre `plugin.json` + WASI tool bundles (MIT), QGIS `metadata.txt`
 (algorithms through `qgis_process`) and ArcGIS Pro `Config.daml` + `.pyt` (ribbon imported, Python
 toolbox tools run through arcpy; the .NET assembly cannot). Runtimes: recipe, process, python, r, wasm.
@@ -21,7 +21,7 @@ removable again (uninstall never touches a `--plugins` dev folder) ([PLUGINS.md]
 Attributes**/Rasters/Devices · Automate/History/Log), command palette (`Ctrl+K`), paged attribute table with
 zoom-to-row and charts, run history, status bar, resizable and collapsible docks, Identify popups. Structure modelled
 on **RustGIS** (Apache-2.0: "everything is a command", ribbon/pane vocabulary) and **GeoLibre** (MIT: pane set,
-attribute table as a peer of the map) — patterns re-implemented in TypeScript, no source copied
+attribute table as a peer of the map); patterns re-implemented in TypeScript, no source copied
 ([THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)).
 
 **Ribbon tools (3.0.6):** each Pro tab reviewed against ArcGIS Pro 3.6 and QGIS 4.0. View: Swipe,
