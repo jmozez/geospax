@@ -5,6 +5,14 @@ All notable changes to GeoSpaX. Format: [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 
+## [3.2.3] - 2026-12-08
+
+### Fixed
+- Web edition on Fly.io: when the machine woke from sleep, the server loaded the engine (layers and rasters from earlier runs) before it opened its port, so for a few seconds the proxy could not reach it and the first visitors saw an error. The server now opens the port first and loads the engine afterwards, so the web edition opens straight away. The app itself and the health check answer at once; other API requests wait until the engine is ready.
+
+### Changed
+- Deploys to Fly.io retry up to 4 times, a minute apart, when the host is busy (for example "insufficient CPUs available on the current host"), and the deploy step fails visibly if every attempt fails.
+
 ## [3.2.2] - 2026-12-08
 
 ### Fixed
