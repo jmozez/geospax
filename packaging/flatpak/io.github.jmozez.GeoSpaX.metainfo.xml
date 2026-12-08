@@ -77,6 +77,9 @@
     <display_length compare="ge">900</display_length>
   </requires>
   <releases>
+    <release version="3.2.3" date="2026-12-08">
+      <description><p>Web edition: opens straight away when the Fly.io machine wakes from sleep; deploys to Fly.io retry when the host is busy.</p></description>
+    </release>
     <release version="3.2.2" date="2026-12-08">
       <description><p>Fixes: the Download link in the desktop update banner opens the release page; the Help guides show their picture galleries as cards instead of raw HTML.</p></description>
     </release>
