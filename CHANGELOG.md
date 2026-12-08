@@ -5,6 +5,8 @@ All notable changes to GeoSpaX. Format: [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 
+## [3.2.2] - 2026-12-08
+
 ### Fixed
 - Desktop app: the Download link in the "GeoSpaX x.y.z is available" banner did nothing, because the desktop window ignores links that open a new tab. It now opens the release page in the default browser, as do the "download it yourself" and "Open the downloads page" links, About and the links in the guides.
 - Help: the picture galleries in the guides (the tool dialogs in the User guide, the cover and logo in About) showed as raw HTML text such as `<table>` and `<img>`. They now show as a grid of picture cards that wraps on narrow windows. Only a short list of safe tags is rebuilt; scripts, styles and outside pictures are never passed through. Pictures that are not shipped inside the app show their description instead.
