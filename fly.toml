@@ -32,6 +32,9 @@ primary_region = "syd"   # Sydney: the closest Fly region to Papua New Guinea
   auto_start_machines = true
   min_machines_running = 0
 
+  # Cold start: geospax-server opens port 8080 before it loads the engine (layers, rasters and recipes
+  # from earlier runs), so the proxy and this check reach it within a second of the machine starting.
+  # /api/health answers at once; the grace period covers the rest of the warm-up. Keep it at 20s or more.
   [[http_service.checks]]
     grace_period = "20s"
     interval = "30s"
