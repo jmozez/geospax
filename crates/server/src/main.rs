@@ -14,7 +14,7 @@ mod ratelimit;
 
 use axum::body::{to_bytes, Body};
 use axum::extract::{Request, State};
-use axum::http::{header, HeaderValue, StatusCode};
+use axum::http::{header, HeaderValue, Method, StatusCode};
 use axum::response::Response;
 use axum::routing::any;
 use axum::Router;
@@ -25,6 +25,7 @@ use tower_http::compression::predicate::{DefaultPredicate, NotForContentType, Pr
 use tower_http::compression::CompressionLayer;
 use tower_http::services::{ServeDir, ServeFile};
 
+#[derive(Clone)]
 struct Args {
     cfg: EngineConfig,
     host: String,
@@ -114,9 +115,29 @@ fn parse_args_from(argv: Vec<String>) -> Args {
     a
 }
 
+/// The engine once it has started (None while it loads layers and rasters). The port opens first, so a
+/// machine woken by a visit answers at once; API requests made meanwhile wait here for the engine.
+type EngineSlot = tokio::sync::watch::Receiver<Option<Arc<Engine>>>;
+
 /// Every /api and /tiles request goes through the same engine router the
 /// desktop app uses; the work runs on the engine's worker pool.
-async fn api(State(engine): State<Arc<Engine>>, req: Request) -> Response {
+async fn api(State(slot): State<EngineSlot>, req: Request) -> Response {
+    // the health check is answered even while the engine starts, exactly as the engine answers it
+    if req.method() == Method::GET && req.uri().path() == "/api/health" {
+        return to_response(ApiResponse::health());
+    }
+    // nothing else is handled before the engine is open and its guest/shared flags are set
+    let ready = slot.borrow().clone();
+    let engine = match ready {
+        Some(e) => e,
+        None => {
+            let mut slot = slot.clone();
+            match slot.wait_for(Option::is_some).await {
+                Ok(e) => e.clone().expect("engine is ready"),
+                Err(_) => return (StatusCode::SERVICE_UNAVAILABLE, "the engine did not start").into_response_body(),
+            }
+        }
+    };
     let method = req.method().to_string();
     let uri = req.uri().clone();
     // the address the client used, for absolute links (OGC API); behind a proxy, X-Forwarded-Proto says https
@@ -162,6 +183,11 @@ async fn api(State(engine): State<Arc<Engine>>, req: Request) -> Response {
         Ok(r) => r,
         Err(_) => return (StatusCode::INTERNAL_SERVER_ERROR, "worker dropped").into_response_body(),
     };
+    to_response(r)
+}
+
+/// An engine reply as an HTTP response: its status, content type and headers plus the common ones.
+fn to_response(r: ApiResponse) -> Response {
     let mut res = Response::builder()
         .status(r.status)
         .header(header::CONTENT_TYPE, r.content_type);
@@ -418,8 +444,10 @@ fn main() {
     serve(parse_args());
 }
 
-#[tokio::main]
-async fn serve(args: Args) {
+/// Opens the engine and restores what earlier runs left (layers, rasters, recipes): seconds with a full
+/// state folder. Runs on its own thread after the port is open; the engine is handed to the API only
+/// after the shared/guest flags below are set.
+fn start_engine(args: &Args) -> Arc<Engine> {
     let engine = Arc::new(Engine::open(args.cfg.clone()).expect("failed to open engine"));
     engine.start_services(); // device watcher + live GNSS sources
     // switching local profile (profiles.rs) opens another folder: start again with the same arguments
@@ -479,6 +507,15 @@ async fn serve(args: Args) {
     for w in &engine.warnings {
         eprintln!("warning: {w}");
     }
+    engine
+}
+
+#[tokio::main]
+async fn serve(args: Args) {
+    // the port opens first: on Fly.io a machine woken by a visit must answer within the proxy's wait,
+    // and the engine takes seconds to load. Static files and /api/health are answered at once; other
+    // API requests wait for the engine (the slot below).
+    let (engine_tx, engine_slot) = tokio::sync::watch::channel(None::<Arc<Engine>>);
     let index = args.web.join("index.html");
     let static_files = ServeDir::new(&args.web).fallback(ServeFile::new(index));
     // Beyond this computer, the API needs a token: it can run recipe code and install plugins
@@ -488,7 +525,7 @@ async fn serve(args: Args) {
     let mut app = Router::new()
         .route("/api/{*rest}", any(api))
         .route("/tiles/{*rest}", any(api))
-        .with_state(engine)
+        .with_state(engine_slot)
         .fallback_service(static_files)
         .layer(axum::middleware::from_fn(cache_policy))
         .layer(axum::middleware::from_fn_with_state(Arc::new(ratelimit::Limits::new(args.public)), ratelimit::middleware))
@@ -502,6 +539,20 @@ async fn serve(args: Args) {
     let addr = format!("{}:{}", args.host, args.port);
     let listener = tokio::net::TcpListener::bind(&addr).await.expect("bind");
     println!("web edition listening on http://{addr}  (static: {})", args.web.display());
+    // a failed start ends the process with an error, as before the port opened first
+    let engine_args = args.clone();
+    std::thread::Builder::new()
+        .name("engine-start".into())
+        .spawn(move || match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| start_engine(&engine_args))) {
+            Ok(engine) => {
+                engine_tx.send_replace(Some(engine));
+            }
+            Err(_) => {
+                eprintln!("geospax: the engine could not start");
+                std::process::exit(1);
+            }
+        })
+        .expect("engine start thread");
     match &token {
         Some(t) => {
             let shown = if auth::is_loopback(&args.host) || args.host == "0.0.0.0" || args.host == "::" { "localhost".to_string() } else { args.host.clone() };
@@ -551,4 +602,36 @@ async fn cache_policy(req: axum::extract::Request, next: axum::middleware::Next)
         res.headers_mut().insert(axum::http::HeaderName::from_static("content-security-policy"), CSP.clone());
     }
     res
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    async fn body(r: Response) -> Vec<u8> {
+        to_bytes(r.into_body(), 1 << 20).await.unwrap().to_vec()
+    }
+
+    /// The port opens before the engine: health is answered at once, other API requests wait for it.
+    #[tokio::test]
+    async fn health_before_engine_and_api_waits_for_it() {
+        let (tx, slot) = tokio::sync::watch::channel(None::<Arc<Engine>>);
+        let health = api(State(slot.clone()), Request::get("/api/health").body(Body::empty()).unwrap()).await;
+        assert_eq!(health.status(), StatusCode::OK);
+        assert_eq!(health.headers()[header::CONTENT_TYPE], "application/json");
+        assert_eq!(health.headers()["access-control-allow-origin"], "*");
+        assert_eq!(body(health).await, ApiResponse::health().body);
+
+        let waiting = tokio::spawn(api(State(slot.clone()), Request::get("/api/about").body(Body::empty()).unwrap()));
+        tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+        assert!(!waiting.is_finished(), "an API request must wait for the engine");
+
+        let dir = std::env::temp_dir().join(format!("gsx-server-slot-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("data")).unwrap();
+        let cfg = EngineConfig { data: vec![dir.join("data")], state_dir: Some(dir.join("state")), ..Default::default() };
+        tx.send_replace(Some(Arc::new(Engine::open(cfg).unwrap())));
+        let r = waiting.await.unwrap();
+        assert_eq!(r.status(), StatusCode::OK);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }

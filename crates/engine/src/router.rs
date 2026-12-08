@@ -54,6 +54,10 @@ impl ApiResponse {
     pub fn error(status: u16, msg: impl Into<String>) -> Self {
         Self::json(status, &json!({ "error": msg.into() }))
     }
+    /// `GET /api/health`. The web server also answers it itself while the engine is still starting.
+    pub fn health() -> Self {
+        Self::json(200, &json!({ "ok": true, "version": env!("CARGO_PKG_VERSION") }))
+    }
     /// Headers every response carries (custom-scheme fetches are cross-origin).
     pub fn common_headers() -> [(&'static str, &'static str); 6] {
         [
@@ -538,7 +542,7 @@ impl Engine {
                 Ok(()) => ApiResponse::json(200, &json!({ "removed": name })),
                 Err(e) => ApiResponse::error(404, e),
             },
-            ("GET", ["api", "health"]) => ApiResponse::json(200, &json!({ "ok": true, "version": env!("CARGO_PKG_VERSION") })),
+            ("GET", ["api", "health"]) => ApiResponse::health(),
             // Settings › About this installation: where the data and the results live
             ("GET", ["api", "about"]) => ApiResponse::json(200, &if guest {
                 json!({ "version": env!("CARGO_PKG_VERSION"), "guest": true, "keep_days": crate::guest::KEEP.as_secs() / 86400 })

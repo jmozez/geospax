@@ -652,6 +652,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: superfly/flyctl-actions/setup-flyctl@master
       - name: Deploy the release image
+        shell: bash
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
           TAG: ${{ inputs.release_tag || github.ref_name }}
@@ -660,5 +661,6 @@ jobs:
             echo "::warning::FLY_API_TOKEN is not set: the web app was not updated (fly deploy -a geospax by hand)"
             exit 0
           fi
-          flyctl deploy -a geospax --config fly.toml --ha=false --image "ghcr.io/jmozez/geospax:${TAG#v}"
+          # retried: Fly sometimes has no CPUs free on the host the volume pins the machine to
+          scripts/fly-deploy-retry.sh "ghcr.io/jmozez/geospax:${TAG#v}"
           curl -sf https://geospax.fly.dev/api/health
