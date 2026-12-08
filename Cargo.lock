@@ -1955,7 +1955,7 @@ dependencies = [
 
 [[package]]
 name = "geospax"
-version = "3.2.1"
+version = "3.2.2"
 dependencies = [
  "geospax-engine",
  "serde",
@@ -1969,7 +1969,7 @@ dependencies = [
 
 [[package]]
 name = "geospax-engine"
-version = "3.2.1"
+version = "3.2.2"
 dependencies = [
  "arrow-array",
  "arrow-buffer",
@@ -2008,7 +2008,7 @@ dependencies = [
 
 [[package]]
 name = "geospax-server"
-version = "3.2.1"
+version = "3.2.2"
 dependencies = [
  "axum",
  "geospax-engine",
