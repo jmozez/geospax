@@ -9,6 +9,8 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 5173,
     proxy: { '/api': 'http://127.0.0.1:8080', '/tiles': 'http://127.0.0.1:8080' },
+    // the help bundles a few pictures from ../docs/assets (web/src/docs.ts)
+    fs: { allow: ['..'] },
   },
   // two pages: the app and its help (help.html, the guides as a web page)
   build: { target: 'es2022', chunkSizeWarningLimit: 4000, rollupOptions: { input: { main: 'index.html', help: 'help.html', layout: 'layout.html' },

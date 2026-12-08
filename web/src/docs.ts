@@ -1,7 +1,9 @@
 // Help › User guide, Automation, Credits … and About: the guides are built into the program
 // (GET api/docs/<name>) and shown here, so they open the same in a browser, the desktop window and
 // on a phone. A small Markdown renderer: everything is escaped first, then headings, lists, tables,
-// code, links, bold and italics are added back. Links to other guides open in place.
+// code, links, bold and italics are added back. Links to other guides open in place. Raw HTML blocks
+// (the picture galleries in the guides) are rebuilt from a short list of safe tags and attributes,
+// never passed through as they are; tables of pictures become a grid of cards.
 
 import { findUpdate, showUpdate } from './updates';
 
@@ -11,6 +13,128 @@ export interface DocsBackend {
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/** Pictures from docs/assets small enough to ship inside the app (the tool dialogs, the guide's
+ *  cover and the logo). Others, such as the big map screenshots, show their description instead. */
+const BUNDLED: Record<string, string> = Object.fromEntries(
+  Object.entries(
+    import.meta.glob('../../docs/assets/{dialog-*,geospax-user-guide-cover,geospax-logo}.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>,
+  ).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1), url]),
+);
+
+/** The bundled URL of a guide picture (`assets/x.png`, `docs/assets/x.png`), or null. */
+export function guideImage(src: string): string | null {
+  const m = /^(?:\.\.?\/)*(?:docs\/)?assets\/([\w.-]+)$/.exec(src.trim());
+  return m ? BUNDLED[m[1]] ?? null : null;
+}
+
+/** A link target in a guide: other guides and headings open in place, the web in a new tab. */
+function linkAttrs(href: string): string | null {
+  const doc = /^(?:\.\.?\/)*(?:docs\/)?([A-Za-z_]+)\.md(#.*)?$/.exec(href);
+  if (doc) return `href="#" data-doc="${doc[1]}"`;
+  if (/^https?:\/\//.test(href)) return `href="${esc(href)}" target="_blank" rel="noopener"`;
+  if (href.startsWith('#')) return `href="#" data-anchor="${esc(href.slice(1))}"`;
+  return null;
+}
+
+const unesc = (s: string) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+/** Text inside an HTML block: escaped, but entities the author wrote (`&nbsp;`, `&amp;`) kept. */
+const escText = (s: string) => s.replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+const HTML_TAGS = new Set(['table', 'thead', 'tbody', 'tr', 'td', 'th', 'p', 'div', 'span', 'b', 'strong', 'i', 'em', 'code', 'sup', 'sub', 'br', 'img', 'a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'picture']);
+const VOID = new Set(['br', 'img']);
+/** Lines that start a raw HTML block. */
+const HTML_START = /^\s*&lt;\/?(table|thead|tbody|tr|td|th|p|div|img|br|picture|source|h[1-6]|a)\b/;
+
+/**
+ * Rebuild a raw HTML block from the guides with only safe tags and attributes: no scripts, styles,
+ * event handlers or outside pictures. Pictures shipped with the app are shown; others become their
+ * description. A table of pictures turns into a responsive grid of cards.
+ */
+export function renderHtmlBlock(raw: string): string {
+  const out: string[] = [];
+  const open: string[] = [];
+  let cell: string[] | null = null;
+  const cards: string[] = [];
+  let inTable = 0;
+  const emit = (s: string) => (cell ?? out).push(s);
+  const attr = (attrs: string, name: string) => {
+    const m = new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`, 'i').exec(attrs);
+    return m ? unesc(m[1] ?? m[2] ?? m[3] ?? '') : null;
+  };
+  for (const tok of raw.match(/<!--[\s\S]*?-->|<\/?[A-Za-z][^>]*>|[^<]+|</g) ?? []) {
+    if (tok.startsWith('<!--')) continue;
+    const t = /^<(\/?)([A-Za-z][\w-]*)([^>]*)>$/.exec(tok);
+    if (!t) {
+      emit(escText(tok));
+      continue;
+    }
+    const [, close, nameRaw, attrs] = t;
+    const name = nameRaw.toLowerCase();
+    if (!HTML_TAGS.has(name)) continue; // anything else (script, style, source …) is dropped
+    if (name === 'table') {
+      if (!close) inTable++;
+      else if (inTable) {
+        inTable--;
+        if (!inTable) out.push(`<div class="doc-gallery">${cards.splice(0).join('')}</div>`);
+      }
+      continue;
+    }
+    if (['thead', 'tbody', 'tr'].includes(name) && inTable) continue;
+    if ((name === 'td' || name === 'th') && inTable) {
+      if (!close) cell = [];
+      else if (cell) {
+        const body = cell.join('').replace(/^(\s|<br>)+|(\s|<br>)+$/g, '').replace(/(<img [^>]*>|<span class="doc-alt">[^<]*<\/span>)\s*<br>/g, '$1');
+        if (body) cards.push(`<figure class="doc-card">${body}</figure>`);
+        cell = null;
+      }
+      continue;
+    }
+    if (VOID.has(name)) {
+      if (close) continue;
+      if (name === 'br') emit('<br>');
+      else {
+        const src = attr(attrs, 'src') ?? '';
+        const alt = attr(attrs, 'alt') ?? '';
+        const url = guideImage(src);
+        const width = /^\d{1,4}$/.test(attr(attrs, 'width') ?? '') ? ` width="${attr(attrs, 'width')}"` : '';
+        if (url) emit(`<img src="${esc(url)}" alt="${esc(alt)}"${width} loading="lazy" />`);
+        // outside pictures (status badges) are not fetched; a missing screenshot shows what it shows
+        else if (alt && !/^https?:/i.test(src)) emit(`<span class="doc-alt">${esc(alt)}</span>`);
+      }
+      continue;
+    }
+    if (close) {
+      const at = Math.max(open.lastIndexOf(name), name === 'a' ? open.lastIndexOf('a-') : -1);
+      if (at < 0) continue;
+      while (open.length > at) {
+        const n = open.pop()!;
+        if (n !== 'a-') emit(`</${n}>`);
+      }
+      continue;
+    }
+    if (name === 'a') {
+      const link = linkAttrs(attr(attrs, 'href') ?? '');
+      if (link) {
+        open.push('a');
+        emit(`<a ${link}>`);
+      } else open.push('a-'); // a link to a file outside the guides: keep the text only
+      continue;
+    }
+    const centred = /^(p|div|h[1-6])$/.test(name) && (attr(attrs, 'align') ?? '').toLowerCase() === 'center';
+    open.push(name);
+    emit(`<${name}${centred ? ' class="doc-center"' : ''}>`);
+  }
+  // close whatever the block left open (unbalanced markup cannot leak past the block)
+  while (open.length) {
+    const n = open.pop()!;
+    if (n !== 'a-') emit(`</${n}>`);
+  }
+  if (cards.length) out.push(`<div class="doc-gallery">${cards.join('')}</div>`);
+  const html = out.join('').trim();
+  // a block left with only empty paragraphs (e.g. pictures with no description) shows nothing
+  return html.replace(/<a [^>]*>\s*<\/a>/g, '').replace(/<(p|div|h[1-6])( class="doc-center")?>\s*<\/\1>/g, '').trim();
+}
+
 /** Inline Markdown on already-escaped text. */
 function inline(s: string): string {
   const codes: string[] = [];
@@ -18,11 +142,8 @@ function inline(s: string): string {
   s = s
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1') // images: alt text only (the guides are text)
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, href) => {
-      const doc = /^(?:\.\.?\/)*(?:docs\/)?([A-Za-z_]+)\.md(#.*)?$/.exec(href);
-      if (doc) return `<a href="#" data-doc="${doc[1]}">${text}</a>`;
-      if (/^https?:\/\//.test(href)) return `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
-      if (href.startsWith('#')) return `<a href="#" data-anchor="${href.slice(1)}">${text}</a>`;
-      return text;
+      const link = linkAttrs(unesc(href));
+      return link ? `<a ${link}>${text}</a>` : text;
     })
     .replace(/&lt;(https?:\/\/[^\s&]+)&gt;/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
     .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
@@ -87,7 +208,14 @@ export function renderMarkdown(md: string): string {
       i++;
       continue;
     }
-    if (!l.trim() || /^&lt;\/?(p|div|img|br|picture|source|h1|a)\b/.test(l.trim())) {
+    if (HTML_START.test(l)) {
+      const block: string[] = [];
+      for (; i < lines.length && lines[i].trim(); i++) block.push(lines[i]);
+      const html = renderHtmlBlock(unesc(block.join('\n')));
+      if (html) out.push(html);
+      continue;
+    }
+    if (!l.trim()) {
       i++;
       continue;
     }

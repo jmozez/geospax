@@ -18,7 +18,7 @@ write for, so the same tool works whether it was authored for GeoSpaX, **RustGIS
 
 | Ecosystem | What it is | Manifest GeoSpaX reads | Runs? |
 | --- | --- | --- | --- |
-| **GeoSpaX** | folder with `plugin.yaml` | `plugin.yaml` / `plugin.yml` | ✅ fully — `process`, `python`, `r`, `wasm`, `recipe` |
+| **GeoSpaX** | folder with `plugin.yaml` | `plugin.yaml` / `plugin.yml` | ✅ fully: `process`, `python`, `r`, `wasm`, `recipe` |
 | **RustGIS** ([opengeos/RustGIS](https://github.com/opengeos/RustGIS), Apache-2.0) | `.rgplugin` = zip of `plugin.json` + `plugin.wasm` | `plugin.json` (`commands`, `tools`, `params`, `permissions`) | ✅ the WASM module, through a WASI runner (`wasmtime`/`wasm3`/`deno`) |
 | **GeoLibre** ([opengeos/GeoLibre](https://github.com/opengeos/GeoLibre), MIT) | TS/React plugin (`plugin.json`) + WASM tool bundles ([geolibre-rust](https://github.com/opengeos/geolibre-rust), WASI over `/work`) | `plugin.json`, `tools.mjs`; the whole tool runner through the bundled `geolibre-tools` plugin | ✅ its **1,062 tools**, bundled (§1a); ❌ its UI (React components) |
 | **QGIS** | Python plugin; `metadata.txt` + `__init__.py` | `metadata.txt` (`hasProcessingProvider=yes`) | ✅ its **processing algorithms**, through `qgis_process list/help/run --json`; ❌ its PyQt UI |
@@ -26,7 +26,7 @@ write for, so the same tool works whether it was authored for GeoSpaX, **RustGIS
 
 **Honest limits**
 
-- A QGIS *UI* plugin drives the QGIS GUI through PyQt — there is no way to host it. Its
+- A QGIS *UI* plugin drives the QGIS GUI through PyQt; there is no way to host it. Its
   **processing algorithms** are a clean CLI contract (`qgis_process`), and those we run.
 - An ArcGIS Pro add-in's buttons are .NET (`ProAppModule.dll`). We import the **ribbon declaration**
   (tabs, groups, buttons from `Config.daml`) and can execute **Python toolbox** tools; the compiled
@@ -186,7 +186,7 @@ whole ABI, so the same plugin shape works for a Rust binary, an R script
 (`run: wasmtime run --dir ${workdir} ${plugin}/tools.wasm -- ${tool}`).
 
 `kind: recipe` plugins ship ordinary GeoSpaX recipes in `recipes/` and their tools run through the
-automation engine — so they get triggers, run history, artifacts and Auto switches for free
+automation engine, so they get triggers, run history, artifacts and Auto switches for free
 (see [`plugins/field-recipes`](../plugins/field-recipes)).
 
 ---
@@ -199,7 +199,7 @@ automation engine — so they get triggers, run history, artifacts and Auto swit
 - **Removing one:** **Uninstall** on the plugin's card (it asks twice), `DELETE /api/plugins/{id}`, or
   `geospax-server plugins uninstall ID [--dir PLUGINDIR]`. Only plugins that were installed into the
   plugin directory can be removed; one that lives in a folder you pointed at with `--plugins` is
-  refused, with a message saying where it actually lives — GeoSpaX will not delete your working copy
+  refused, with a message saying where it actually lives; GeoSpaX will not delete your working copy
   just because an id matched. Installing is what makes a plugin removable, so dev folders stay safe.
 - Packages (`.rgplugin`, `.esriAddInX`, `.zip`) are unpacked into the plugin folder. Members are
   size-limited (64 MB), `../` and absolute paths are rejected, and the executable bit is preserved.
@@ -212,7 +212,7 @@ automation engine — so they get triggers, run history, artifacts and Auto swit
 
 | Route | What |
 | --- | --- |
-| `GET /api/plugins` | `{plugins, runtimes, dirs}` — installed plugins and which runtimes this machine has |
+| `GET /api/plugins` | `{plugins, runtimes, dirs}`: installed plugins and which runtimes this machine has |
 | `POST /api/plugins/reload` | re-scan the plugin folders |
 | `POST /api/plugins/import` | `{"path": "…"}` → install a folder or package |
 | `GET /api/plugins/{id}` | one plugin |

@@ -170,7 +170,7 @@ globe or flat, 3D, bookmarks), **Tools** (the Toolbox) and **Ask**. Under the ma
 (the selected layer's table), **Automate**, **History** and **Log** (Lazy: **Activity**).
 
 GeoSpaX opens like a desktop GIS: a **ribbon** on top, **panes** docked around the map, and a **status bar**
-underneath. Nothing is hidden behind a menu you have to hunt for — and every button still runs the same engine
+underneath. Nothing is hidden behind a menu you have to hunt for, and every button still runs the same engine
 calls the recipes use.
 
 **Lazy or Pro: GeoSpaX fits you.** One switch in the title bar (remembered in your browser; Lazy is the
@@ -197,7 +197,7 @@ default) changes the ribbon and the layer list together:
   ![The View tab of the Pro ribbon: basemap, projection, compare, time, grid, theme and windows](assets/ribbon-view.webp)
 
   *A tab at a glance (View shown): large buttons for the common action of each group, small
-  three-a-column buttons for the rest, and split buttons — like **Basemap** here — that run the last
+  three-a-column buttons for the rest, and split buttons (like **Basemap** here) that run the last
   choice and open the list on their arrow.*
 
   **Data, R & Python, recipes and plugins are in the Explorer** (left panel), not on the ribbon:
@@ -280,11 +280,11 @@ Both show the same project: switching never changes the map.
 
 | Where | What it does |
 | --- | --- |
-| **Ribbon** | Eight tabs of commands, in the order of the work (Home, View, Edit, Design, Imagery, Analysis, Share, Help; data sources, R & Python, recipes and plugins live in the **Explorer**) with icons, tooltips and shortcuts. **Analysis** carries the recipes as a single dropdown button (`Recipes 10 ▾`) — click it for the list, click a row to run it; the small button in the group title expands it to a card gallery instead. The **pin** at the right of the tab strip (or `Ctrl+F1`) auto-hides the whole ribbon: click a tab to use it, and it closes itself afterwards (about 80px more map). |
+| **Ribbon** | Eight tabs of commands, in the order of the work (Home, View, Edit, Design, Imagery, Analysis, Share, Help; data sources, R & Python, recipes and plugins live in the **Explorer**) with icons, tooltips and shortcuts. **Analysis** carries the recipes as a single dropdown button (`Recipes 10 ▾`): click it for the list, click a row to run it; the small button in the group title expands it to a card gallery instead. The **pin** at the right of the tab strip (or `Ctrl+F1`) auto-hides the whole ribbon: click a tab to use it, and it closes itself afterwards (about 80px more map). |
 | **Contents** (left) | The layer list: visibility, draw order, legend, symbology. Rasters are listed with the vector layers. Every result of an analysis (a recipe, a Toolbox tool, the Ask assistant, a trigger) is added here by itself, switched on and on top, as in ArcGIS Pro and QGIS; drag it or use ▲ ▼ to change what draws over what. |
 | **Explorer** (left) | Your files on disk, as ArcGIS Pro's Catalog, QGIS's Browser and VS Code's Explorer: **Folders** lists the data folders, your **folder connections** (**Connect a folder…** at the top, **Data › Connect folder** or right-click: pick any folder of this computer; it is kept for the next start and ✕ removes it, the folder itself is never touched) (and *Edits*, the copies of layers you edited) with every map file in them; double-click a file or press **+** to add it to the map, a ✓ marks files already on it, right-click for *Add*, *Copy path* and *Refresh*. **On the map** lists the layers by the file they come from (click one to make it active); **More** opens sample data, recipes, devices, rasters and run history. Only the data folders can be browsed, never the rest of the computer. |
 | **Project** (left) | Your map as a whole: where it is saved (it saves itself after every change), its layers, basemap, projection and view; **Save a copy…** downloads it as a file to keep or share, **Open…** reads one back (also a 1.4.2 `.gspx` or a 2.0 `.geolibre.json`, whose layers are imported), **New** starts again. **Bookmarks** remember map views by name (also *View › Bookmark view*). The data stays in your files; the project only points at them. Developer controls (tile transport, engine cache, benchmark, Arrow → deck.gl) are folded away under *Diagnostics*, also opened by *Help › Engine diagnostics*. |
-| **Symbology** (right) | Renderer, field, ramp; point shape and size (fixed or by a field), line width, dash and casing, polygon fill and outline, opacity; labels (font, size, halo, placement, wrap) — for the active layer. Rasters: ⚙ on the raster opens its own Symbology (stretch, classes, split, RGB, band, ramp, range presets, invert, resampling, opacity, Reset to automatic). |
+| **Symbology** (right) | Renderer, field, ramp; point shape and size (fixed or by a field), line width, dash and casing, polygon fill and outline, opacity; labels (font, size, halo, placement, wrap): for the active layer. Rasters: ⚙ on the raster opens its own Symbology (stretch, classes, split, RGB, band, ramp, range presets, invert, resampling, opacity, Reset to automatic). |
 | **Attributes** (right) | The table: 250 rows at a time, click a row to zoom to that feature, `Ctrl+click` to select several, plus **Fields** and **Chart** views. |
 | **Rasters / Devices** (right) | DEMs, hillshades, indices; phones, GPS units, SD cards, live sensors. |
 | **Automate / History / Log** (bottom) | Recipe gallery with Auto switches; every run with its artifacts; a running log. |
@@ -430,15 +430,15 @@ table parameters take a file path; results are added to the map. Offline machine
 `plugins/geolibre-tools/README.md`.
 
 **Removing one:** **Uninstall** on the card (press it twice). Plugins that live in a folder you
-started the server with (`--plugins DIR`) are not deletable from here — the card says "external
+started the server with (`--plugins DIR`) are not deletable from here; the card says "external
 folder" so you can remove them yourself.
 
 **In the ribbon:** recipes and plugin tools are collapsed into a single button with a count
-(`Recipes 10 ▾`) so the ribbon stays one row tall. Click it for the full list — icon, title and one
+(`Recipes 10 ▾`) so the ribbon stays one row tall. Click it for the full list: icon, title and one
 line of description, one click to run. The tiny button in the group's title switches that group back
 to a card gallery, and the choice is remembered.
 
-The twelve domain plugins ship with GeoSpaX — what each one made on open data around Lae (see the
+The twelve domain plugins ship with GeoSpaX. Here is what each one made on open data around Lae (see the
 step-by-step table in [§2d · The twelve domain plugins](#the-twelve-domain-plugins)):
 
 <table><tr>
@@ -448,14 +448,14 @@ step-by-step table in [§2d · The twelve domain plugins](#the-twelve-domain-plu
 <td><img src="assets/plugin-marine.png" alt="Marine plugin: fish record clusters over bathymetry" /></td>
 </tr></table>
 
-*Cropland suitability · species richness per cell · forest fragmentation · DBSCAN fish clusters —
+*Cropland suitability · species richness per cell · forest fragmentation · DBSCAN fish clusters:
 four of the twelve domain plugins, all run inside GeoSpaX on open data.*
 
 ### What running a tool looks like
 
 Every plugin tool opens the same kind of form: a plain-words description on top, labelled fields
 (layer pickers list what is on your map, required fields are marked), then **Cancel / Run**. Pick a
-layer, adjust the defaults if you like, press **Run** — results land on the map and in **History**.
+layer, adjust the defaults if you like, press **Run**: results land on the map and in **History**.
 
 <table>
 <tr>
@@ -482,7 +482,7 @@ layer, adjust the defaults if you like, press **Run** — results land on the ma
 
 *All fields come with sensible defaults (e.g. bands 4/3 for NDVI, 40-year design life, 10 m / 1 km
 cells); `(none)` and `(choose)` mean the field is optional or needs a pick. A blank text field uses
-the tool's own choice — Otsu threshold, today's date, auto CRS.*
+the tool's own choice: Otsu threshold, today's date, auto CRS.*
 
 **Using one:** click a tool's **Run…**, fill in the form, press Run. The result (or the recipe run it
 started) is reported in the pane and in the log; recipe-backed tools also appear in **History**.
@@ -491,7 +491,7 @@ started) is reported in the pane and in the log; recipe-backed tools also appear
 the top of the pane, or `geospax-server plugins import PATH` on the command line. Plugins are stored
 in `<state>/.geospax/plugins`; `--plugins DIR` adds a folder you are developing in.
 
-**Writing one:** copy `plugins/example-python` — a `plugin.yaml` with tools and parameters, plus a
+**Writing one:** copy `plugins/example-python`: a `plugin.yaml` with tools and parameters, plus a
 script that reads a JSON request on stdin and prints JSON back. Full contract, runtimes and the
 honest compatibility table: [PLUGINS.md](PLUGINS.md).
 
@@ -504,10 +504,10 @@ It is off by default and per layer. Current limits: point layers only; one colou
 ## 2d. Guided tours: make every showcase map
 
 Every picture in the README and on the site was made inside GeoSpaX on open data. This section walks
-through each one, step by step, so you can make it yourself — then take it apart and make it yours.
+through each one, step by step, so you can make it yourself, then take it apart and make it yours.
 All of it runs offline except where a tour says it fetches data (DEM, imagery, species records).
 
-The tours use the **Pro** interface. Press the **Pro** button (top right) if you are in Lazy mode —
+The tours use the **Pro** interface. Press the **Pro** button (top right) if you are in Lazy mode:
 same map, same engine, more controls. Ribbon paths are written **Tab › Button**; panels are
 **left › Explorer** (files, online data, recipes, plugins, devices) and **right › Layer / Tools / Ask**.
 
@@ -515,26 +515,26 @@ same map, same engine, more controls. Ribbon paths are written **Tab › Button*
 
 ![GeoSpaX starting on the globe over world imagery](assets/screenshot-globe.webp)
 
-**What it is:** the app as it opens — Esri World Imagery on a globe, no layers yet, the Layer tab on
+**What it is:** the app as it opens: Esri World Imagery on a globe, no layers yet, the Layer tab on
 the right offering basemap, projection and data choices.
 
 **Make it:**
 
 1. Start GeoSpaX. It opens here every time with a fresh project.
 2. Nothing selected = the **Layer** tab (right) controls the map itself:
-   - **Basemap** — imagery, streets, terrain or none;
-   - **Globe / Flat / 3D terrain** — the projection;
-   - **Add data** — your files, devices and online sources.
+   - **Basemap**: imagery, streets, terrain or none;
+   - **Globe / Flat / 3D terrain**: the projection;
+   - **Add data**: your files, devices and online sources.
 3. Turn it flat with **View › Mercator**, back to a ball with **View › Globe**. The two buttons stay
    pressed to show which is on.
 
-**Try next:** click the imagery — nothing is there yet. That is what the next tours fix.
+**Try next:** click the imagery; nothing is there yet. That is what the next tours fix.
 
 ### Lazy mode: layer cards that explain themselves
 
 ![GeoSpaX Lazy mode with layer cards and the task bar](assets/screenshot-lazy.webp)
 
-**What it is:** the same project in **Lazy** mode — one card per layer saying what it shows
+**What it is:** the same project in **Lazy** mode: one card per layer saying what it shows
 ("Coloured by *height*, 3 to 30"), a legend bar, and one-click next steps under it
 (*Make a surface*, *Hot spots*, *Zoom to*).
 
@@ -543,7 +543,7 @@ the right offering basemap, projection and data choices.
 1. Press **Lazy** (top right). The ribbon becomes a task bar.
 2. Drop a file on the window (or use the sample data below). The card appears styled and zoomed to.
 3. Read the card: the field it chose, the classes, and *why* under "Styled for you".
-4. Press a next step on the card — each runs the real tool, not a demo. **Hot spots** on a point
+4. Press a next step on the card; each runs the real tool, not a demo. **Hot spots** on a point
    layer, for example, runs Getis-Ord Gi* with settings chosen from the data.
 
 **The sample data used here:** `data/` in this repository (Natural Earth countries, rivers, roads
@@ -559,7 +559,7 @@ and can be put on any web host and streamed. Set `GEOSPAX_RASTER_COG=0` to write
 
 ![GeoSpaX Pro mode with the ribbon, layer tree and Layer tab](assets/screenshot-pro.webp)
 
-**What it is:** the ArcGIS-Pro-style workbench — ribbon on top, **Contents** tree on the left with
+**What it is:** the ArcGIS-Pro-style workbench: ribbon on top, **Contents** tree on the left with
 live legends and feature counts, **Layer / Tools / Ask** tabs on the right, attribute table and
 runs underneath.
 
@@ -568,7 +568,7 @@ runs underneath.
 1. Press **Pro**. The ribbon appears (Home, View, Edit, Design, Imagery, Analysis, Share, Help).
 2. The **Contents** pane (left) lists every layer: twisty to expand its legend classes, the number
    of features, and flags like `overviews suggested`.
-3. Click a layer name — the right **Layer** tab becomes *its* panel: appearance, labels, fields,
+3. Click a layer name; the right **Layer** tab becomes *its* panel: appearance, labels, fields,
    source. This is where styling lives.
 4. The **Tools** tab is the Toolbox (~1,130 tools); **Ask** is the assistant.
 5. The bottom dock holds **Attributes** (the table) and **Automate / History / Log**.
@@ -584,12 +584,12 @@ docs, tutorials and diagnostics.
 ![Swipe: core forest shown only left of the divider](assets/ribbon-swipe.webp)
 
 **What it is:** **View › Swipe** draws the *selected* layer only on one side of a vertical divider
-you drag. The other side shows the map without it — for before/after or layer/basemap comparison.
+you drag. The other side shows the map without it, for before/after or layer/basemap comparison.
 **Spyglass** (next to it) is the same idea inside a circle that follows the pointer.
 
 **Make it:**
 
-1. Load two things that overlap — e.g. drop `natural_earth.roads` on top of imagery, or open
+1. Load two things that overlap: e.g. drop `natural_earth.roads` on top of imagery, or open
    *Explorer › Online data › Boundaries* for a country boundary over the basemap.
 2. Click the layer in **Contents** so it is selected (it is what swipe hides).
 3. **View › Swipe**. The button stays pressed; a divider appears.
@@ -602,7 +602,7 @@ you drag. The other side shows the map without it — for before/after or layer/
 ![Time slider adding up bird records by year](assets/ribbon-time.webp)
 
 **What it is:** **View › Time** shows a layer one period at a time (or accumulating) by any date or
-year field — through a definition query, so tools, exports and selections see the same features as
+year field, through a definition query, so tools, exports and selections see the same features as
 the map.
 
 **Make it:**
@@ -610,7 +610,7 @@ the map.
 1. You need a layer with a date-ish field. The occurrence sample
    (`lab_paradisaea_guilielmi_occurrences.geojson`) has `year`; GPS tracks have timestamps.
 2. Select the layer in **Contents**.
-3. **View › Time**. Pick the field and the step — year, month or day.
+3. **View › Time**. Pick the field and the step: year, month or day.
 4. Press **play** or drag the slider. The map shows that period only; the **Attributes** table and
    any export see the same subset.
 5. Toggle **accumulate** to keep earlier periods on screen instead of replacing them.
@@ -620,16 +620,16 @@ the map.
 
 ![GeoSpaX Design tab: a 76-lot subdivision plan over Esri World Imagery of Lae](assets/tour-design.png)
 
-**What it is:** a 76-lot estate drawn with the Design tab (CAD tools) — two 12 m access roads, a 15 m
-collector, 20 × 30 m lots, a reserve, a water tank and dimensions, all typed on the command line —
+**What it is:** a 76-lot estate drawn with the Design tab (CAD tools): two 12 m access roads, a 15 m
+collector, 20 × 30 m lots, a reserve, a water tank and dimensions, all typed on the command line and
 exported to DXF in UTM metres.
 
 **Make it:**
 
 1. Zoom to your site on imagery (the shot is over Lae, Papua New Guinea).
 2. **Design › Line** or **Shapes › Polyline**: draw the centreline of each road. The command line at
-   the bottom takes typed input — `25<90` (25 m at bearing 90°), `@10,5` (relative x, y).
-3. **Design › Road from centreline**: pick the centreline, type the width (12 m / 15 m) — it makes
+   the bottom takes typed input: `25<90` (25 m at bearing 90°), `@10,5` (relative x, y).
+3. **Design › Road from centreline**: pick the centreline, type the width (12 m / 15 m) and it makes
    the road polygons.
 4. **Shapes › Rectangle** for a lot; **Design › Array** repeats it into the grid; **Trim / Extend /
    Fillet** clean the corners; **Offset** sets lots back from roads.
@@ -638,7 +638,7 @@ exported to DXF in UTM metres.
 6. **Design › Dimension** for the measurement callouts; **Survey › Areas** for the lot area table;
    **Traverse (COGO)** if you have a measured boundary to adjust.
 7. **Design › Layers** manages colours, linetypes and locks, like a CAD layer manager.
-8. Hand it to AutoCAD: **CAD exchange › Export DXF** (in the CRS units — the shot is PNG94/UTM 55S).
+8. Hand it to AutoCAD: **CAD exchange › Export DXF** (in the CRS units: the shot is PNG94/UTM 55S).
 
 ### Rivers and catchments from the 30 m DEM
 
@@ -650,7 +650,7 @@ routing, 1,674 stream links coloured by Strahler order 1 to 5, and the 7 basins 
 **Make it:**
 
 1. Get the DEM for your area: **Explorer › Online data › Elevation** (Copernicus 30 m, fetched as a
-   cloud-optimised GeoTIFF window over HTTP — seconds, not a download of the world).
+   cloud-optimised GeoTIFF window over HTTP: seconds, not a download of the world).
 2. Select the DEM layer.
 3. **Imagery › Terrain** group, or the Toolbox tool **hydro.network** (Analysis › Toolbox, search
    "hydro"): it fills depressions, routes flow (D8), extracts stream links with Strahler order and
@@ -659,7 +659,7 @@ routing, 1,674 stream links coloured by Strahler order 1 to 5, and the 7 basins 
    outlines.
 5. Want it for a different area? The **terrain-report** recipe does DEM → relief, slope, aspect,
    contours and slope classes in one run: **Analysis › Recipe gallery › Terrain report**, or
-   `geospax run terrain-report --input area=your-layer` — it fetches the DEM itself.
+   `geospax run terrain-report --input area=your-layer`; it fetches the DEM itself.
 
 ### Land cover snapshot, Lae (ESA WorldCover 2021, 10 m)
 
@@ -691,7 +691,7 @@ nine classes, leave-one-out accuracy 80.3 %.
 
 1. Get embeddings for the area: **Imagery › Satellite embeddings › Embeddings** (downloads the
    AlphaEarth field for the current extent).
-2. Get training samples: drop or draw a point layer with a class field — the tour used points
+2. Get training samples: drop or draw a point layer with a class field; the tour used points
    labelled by WorldCover class.
 3. **Imagery › Classify** (Satellite embeddings group), or the **embeddings-classify** recipe:
    it trains kNN on the samples, predicts the whole extent and reports leave-one-out accuracy.
@@ -702,14 +702,14 @@ nine classes, leave-one-out accuracy 80.3 %.
 
 ![k-means landscape groups of Lae from satellite embeddings](assets/tour-clustering.png)
 
-**What it is:** the same embeddings grouped into eight landscape kinds by k-means — 3.6 M pixels in
+**What it is:** the same embeddings grouped into eight landscape kinds by k-means: 3.6 M pixels in
 under a minute, zero training data.
 
 **Make it:**
 
 1. **Imagery › Embeddings** for the area (as above).
-2. **Imagery › Group landscape** — pick the number of groups (8 here).
-3. Done — the classes are machine-found, so colours are categorical; recolour in the Layer tab and
+2. **Imagery › Group landscape**: pick the number of groups (8 here).
+3. Done. The classes are machine-found, so colours are categorical; recolour in the Layer tab and
    rename classes once you recognise what each is ("mangrove", "urban", "gardens"…).
 4. Cousins in the same group: **Similar places** (find pixels that look like a clicked spot) and
    **Change** (same landscape, different years).
@@ -723,17 +723,17 @@ surface and canopy models; 184 buildings found and raised to measured roof heigh
 
 **Make it:**
 
-1. Drop LAS/LAZ tiles (or a folder, or plug in the drive holding them) — the drop folder or
+1. Drop LAS/LAZ tiles (or a folder, or plug in the drive holding them); the drop folder or
    **Explorer › Devices** also works. A folder of files becomes a LiDAR *device* automatically.
 2. Run **LiDAR → terrain**: **Imagery › LiDAR**, the **lidar-to-terrain** recipe
    (Analysis › Recipe gallery), or `geospax run lidar-to-terrain --input source=/path/to/tiles`.
    Ground comes from the files' own classification, else the SMRF filter.
-3. You get a DTM, DSM, canopy heights, tree tops and building outlines with measured heights — each
+3. You get a DTM, DSM, canopy heights, tree tops and building outlines with measured heights; each
    a normal layer you can restyle.
 4. **View › 3D terrain** raises the DTM as terrain; select the buildings layer and use
    *Extrude in 3D* to lift them to roof height (what you see in the shot).
 5. The run also writes a glTF scene (`scene.glb`) and a self-contained `scene.html` viewer in the
-   run folder — no install needed to share the 3D.
+   run folder; no install needed to share the 3D.
 
 ### Network analysis: how far is the nearest clinic by road
 
@@ -762,7 +762,7 @@ beyond that, so the gaps in access stand out.
 to white, with histogram and band stats.
 
 1. Zoom to Mount Wilhelm (or any place).
-2. **Explorer › Online data › Elevation** — the DEM arrives in ~4 s, already tinted.
+2. **Explorer › Online data › Elevation**: the DEM arrives in ~4 s, already tinted.
 3. **right › Layer tab** shows its band statistics and the histogram; change the ramp or the
    breakpoints there.
 
@@ -773,7 +773,7 @@ to white, with histogram and band stats.
 4. With the DEM on the map, press **View › 3D terrain**. Drag to tilt; the exaggeration is set
    from the data, adjustable in the Layer tab.
 
-**What it is (3/3):** a print-quality version — imagery warped onto the DEM, ray-traced shadows and
+**What it is (3/3):** a print-quality version: imagery warped onto the DEM, ray-traced shadows and
 ambient occlusion, rendered in R with rayshader (the `relief-wilhelm` image on the site).
 
 5. Needs R installed (**Help › Diagnostics** checks it). Run the **3D relief with rayshader**
@@ -782,7 +782,7 @@ ambient occlusion, rendered in R with rayshader (the `relief-wilhelm` image on t
 
 ### The twelve domain plugins
 
-Each domain plugin is a bundle of analyses on the same engine — run from **Explorer › Plugins** or
+Each domain plugin is a bundle of analyses on the same engine, run from **Explorer › Plugins** or
 its ribbon tab. On open data around Lae they made these:
 
 | Plugin | What its map shows | Run it with |
@@ -808,7 +808,7 @@ The plugin screenshots in `docs/assets/plugin-*.png` were all made that way on t
 
 ### The twelve industry kits
 
-The industry kits are **recipes** — the same steps a professional would click, saved and repeatable.
+The industry kits are **recipes**: the same steps a professional would click, saved and repeatable.
 Each made one print-ready map on real Papua New Guinea locations (see `docs/assets/industry/`).
 Run them from **Analysis › Recipe gallery**, or `geospax run kit-<name>`.
 
@@ -833,9 +833,9 @@ with your own title and credits.
 
 ### Tips that apply to every tour
 
-- **Everything is a layer.** Intermediate results (slope, basins, buffers) stay on the map —
+- **Everything is a layer.** Intermediate results (slope, basins, buffers) stay on the map:
   restyle, rename or delete them like anything else.
-- **Everything is a recipe.** What a button did is saved as a re-runnable recipe in **History** —
+- **Everything is a recipe.** What a button did is saved as a re-runnable recipe in **History**:
   open a finished run to see the exact steps and reuse them on your data.
 - **AutoStyling is a start, not a wall.** Every colour, class break and label can be changed in the
   Layer tab; AutoMap's reason for each choice is shown next to it.
@@ -916,7 +916,7 @@ that folder instead. State then goes into `<folder>/.geospax`.
 
 **Run any recipe in three clicks:** 1) **Analysis › Recipe gallery** (or a recipe card under
 **Explorer › Recipes**) → 2) fill the inputs it asks for (each has a plain-words description and a
-sensible default — `auto` picks your most sample-like layer) → 3) **Run**. Watch it in **Automate**,
+sensible default: `auto` picks your most sample-like layer) → 3) **Run**. Watch it in **Automate**,
 open the result in **History**, or find every finished map under **Your finished maps**.
 
 | Recipe | Makes | Runs by itself when |
@@ -949,14 +949,14 @@ Every recipe with a trigger has an **Auto** switch in the Automate section. Your
 | Setting | Desktop (environment variable) | Web edition (flag) |
 |---|---|---|
 | Recipes on Auto | `GEOSPAX_AUTO=photos-to-map,track-to-map` or `all` | `--auto …` |
-| Extra drop folders (mapped without Auto) | — (`~/GeoSpaX/Inbox` is built in) | `--inbox DIR` (repeatable) |
+| Extra drop folders (mapped without Auto) | None (`~/GeoSpaX/Inbox` is built in) | `--inbox DIR` (repeatable) |
 | Extra watched folders (treated like devices) | `GEOSPAX_WATCH=/path/one:/path/two` | `--watch DIR` (repeatable) |
 | Import new devices without a recipe | `GEOSPAX_AUTO_IMPORT=1` | `--auto-import` |
 | Extra recipe folders | `GEOSPAX_RECIPES=DIR` | `--recipes DIR` |
 | Live sensors over MQTT | `GEOSPAX_MQTT=mqtt://host:1883/sensors/#` | `--mqtt …` |
 | Live GNSS receiver | `GEOSPAX_GPS=gpsd://localhost:2947` or a serial/TCP/file URL | `--gps …` |
 | Data and state folders | `GEOSPAX_DATA`, `GEOSPAX_STATE` | `--data DIR`, `--state-dir DIR` |
-| Everything off | — | `--no-triggers` |
+| Everything off | None | `--no-triggers` |
 
 ## 5a. Edit and query data
 
@@ -1050,7 +1050,7 @@ recipe, add a `scene.3d` step after any elevation raster ([AUTOMATION.md §6d](A
 
 **Step by step:** 1) any DEM on the map (LiDAR DTM or `dem.fetch` output) → 2) **View › 3D terrain**
 raises it live → 3) a `scene.3d` recipe step exports `scene.glb` + `scene.html`. The interactive
-viewer needs no install — drag to orbit, right-drag to pan, scroll to zoom.
+viewer needs no install: drag to orbit, right-drag to pan, scroll to zoom.
 
 ## 5d. Hot spots and kriging (no R or Python needed)
 
@@ -1077,7 +1077,7 @@ Both are checked against R's spdep and gstat, and give the same numbers. Details
 
 **Step by step (kriging):** 1) a points layer with a number field → 2) run `interpolate-samples`
 (it tries kriging *and* IDW, cross-validates both, keeps the better one) → 3) you get the surface plus
-an uncertainty map — dark where the guess is thin, telling you where to sample next.
+an uncertainty map, dark where the guess is thin, telling you where to sample next.
 
 ## 5e. Ask about your data (AI)
 
